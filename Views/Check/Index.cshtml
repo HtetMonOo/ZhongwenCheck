@@ -1,0 +1,27 @@
+﻿@model ZhongwenCheck.Models.CheckViewModel
+@{
+    ViewData["Title"] = "Check Chinese Text";
+}
+
+<h2>Check Chinese Text</h2>
+
+@if (!string.IsNullOrEmpty(Model.ErrorMessage))
+{
+    <div class="alert alert-danger">@Model.ErrorMessage</div>
+}
+
+<form method="post">
+    <div class="form-group">
+        <label for="InputText">Enter Chinese text:</label>
+        <textarea class="form-control" id="InputText" name="InputText" rows="6">@Model.InputText</textarea>
+    </div>
+    <button type="submit" class="btn btn-primary mt-2">Check</button>
+</form>
+
+@if (!string.IsNullOrEmpty(Model.CheckedResult))
+{
+    <div class="mt-4">
+        <h4>AI Feedback:</h4>
+        <pre style="white-space: pre-wrap; background-color: #f8f9fa; padding: 10px; border-radius: 8px;">@Model.CheckedResult</pre>
+    </div>
+}
